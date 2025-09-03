@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Full Height Nav</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar .nav-link {
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .content-area {
+            margin-left: 250px;
+            transition: margin-left 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                z-index: 1000;
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .content-area {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid p-0">
+
+    <div class="row">
+        <!-- Боковая панель -->
+        <div class="col-md-3 col-lg-2 sidebar bg-black position-fixed" id="sidebar">
+            <div class="d-flex flex-column p-3 h-100">
+
+                <!-- Заголовок -->
+                <nav class="navbar navbar-dark bg-black">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="#">
+                            <img src="https://bootstrap-4.ru/docs/5.3/assets/brand/bootstrap-logo-white.svg" alt="Logo"
+                                 width="30" height="30" class="d-inline-block align-text-top">
+                            Меню
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- Черта -->
+                <div class="text-success">
+                    <hr>
+                </div>
+
+
+                <!-- Навигационные ссылки -->
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white" aria-current="page">
+                            <i class="bi bi-house me-2"></i>
+                            Главная
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            Категории
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-calendar3 me-2"></i>
+                            Заказы
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-person-circle me-2"></i>
+                            Контакты
+                        </a>
+                    </li>
+                </ul>
+
+
+                <!-- Нижняя часть -->
+                <div class="position-absolute bottom-0 start-9 w-100 p-3"> <!-- Абсолютное позиционирование -->
+                    <hr class="text-white opacity-25 mb-3">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-white"
+                           data-bs-toggle="dropdown">
+                            <img src="https://i.pinimg.com/736x/ce/68/f6/ce68f68b1792741beec8db23128671ff.jpg"
+                                 alt="User"
+                                 width="32" height="32" class="rounded-circle me-2">
+                            <strong>Пользователь</strong>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                            <li><a class="dropdown-item" href="#">Профиль</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Выход</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Основной контент -->
+<main class="col-md-9 col-lg-10 content-area ms-sm-auto px-4">
+    <div class="pt-3 text-center">
+        <h1>Главная</h1>
+        <p>Вы находитесь на сайте, предназначеном для продажи товаров.</p>
+
+        <div class="row mt-4 justify-content-center">
+            <div class="col-md-4">
+                <div class="card mx-auto" style="width: 18rem;">
+                    <div class="card-body p-0">
+                        <h5 class="card-title">Товар 1</h5>
+                        <hr>
+                        <h1 class="card-text">$ 100</h1>
+                        <p class="card-text">10 users included, 2 GB of storage, Email support, Help center access</p>
+                        <a href="#" class="btn btn-outline-primary btn-lg w-100">Купить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mx-auto" style="width: 18rem;">
+                    <div class="card-body p-0">
+                        <h5 class="card-title">Товар 1</h5>
+                        <hr>
+                        <h1 class="card-text">$ 100</h1>
+                        <p class="card-text">10 users included, 2 GB of storage, Email support, Help center access</p>
+                        <a href="#" class="btn btn-outline-primary btn-lg w-100">Купить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mx-auto"  style="width: 18rem;">
+                    <div class="card-body p-0">
+                        <h5 class="card-title">Товар 1</h5>
+                        <hr>
+                        <h1 class="card-text">$ 100</h1>
+                        <p class="card-text">10 users included, 2 GB of storage, Email support, Help center access</p>
+                        <a href="#" class="btn btn-outline-primary btn-lg w-100">Купить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script
+        src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js">
+</script>
+</body>
+</html>
