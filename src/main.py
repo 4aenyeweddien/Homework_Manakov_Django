@@ -23,7 +23,7 @@ class MyServer(BaseHTTPRequestHandler):
             self.end_headers()  # Завершение формирования заголовков ответа
             self.wfile.write(bytes(content, "utf-8"))  # Тело ответа
 
-        except FileNotFoundError as e:
+        except FileNotFoundError as e: # если файл не найден выдает ошибку
             self.send_response(404)
             self.send_header("Content-type", "text/html")
             self.end_headers()
