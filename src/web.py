@@ -1,6 +1,4 @@
-# Импорт встроенной библиотеки для работы веб-сервера
 from http.server import BaseHTTPRequestHandler, HTTPServer
-import time
 import os
 
 HTML_FILE_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "templates", "contacts.html")
@@ -30,6 +28,14 @@ class MyServer(BaseHTTPRequestHandler):
             self.send_header("Content-type", "text/html")
             self.end_headers()
             self.wfile.write(bytes("<html><body><h1>Error: contacts.html not found</h1></body></html>", "utf-8"))
+
+    def do_POST(self):
+        """Метод для обработки POST-запроса"""
+        content_length = int(self.headers['Content-Length'])
+        body = self.rfile.read(content_length)
+        print(body)
+        self.send_response(200)
+        self.end_headers()
 
 
 if __name__ == "__main__":
