@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Full Height Nav</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* Остальные ваши стили остаются без изменений */
+
+        .sidebar {
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar .nav-link:hover {
+            background-color: #007bff;
+        }
+
+        .content-area {
+            margin-left: 250px;
+            transition: margin-left 0.3s;
+        }
+
+        .card-style {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .contact-header {
+            margin-bottom: 2rem;
+        }
+
+        .contact-form, .contact-info {
+            height: 100%;
+        }
+
+        .form-control:focus {
+            border-color: #6c757d;
+            box-shadow: 0 0 0 0.25rem rgba(108, 117, 125, 0.25);
+        }
+
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+        .btn-primary:hover {
+            background-color: #5a6268;
+            border-color: #545b62;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-right: 10px;
+        }
+
+        .position-absolute.bottom-0 {
+            left: 0;
+            right: 0;
+        }
+
+        .contact-info-no-border {
+            padding: 0;
+            background-color: transparent;
+            box-shadow: none;
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid p-0">
+
+    <div class="row">
+        <!-- Боковая панель -->
+        <div class="col-md-3 col-lg-2 sidebar bg-black position-fixed" id="sidebar">
+            <div class="d-flex flex-column p-3 h-100">
+
+                <!-- Заголовок -->
+                <nav class="navbar navbar-dark bg-black">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="#">
+                            <img src="https://bootstrap-4.ru/docs/5.3/assets/brand/bootstrap-logo-white.svg" alt="Logo"
+                                 width="30" height="30" class="d-inline-block align-text-top">
+                            Меню
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- Черта -->
+                <div class="text-success">
+                    <hr>
+                </div>
+
+
+                <!-- Навигационные ссылки -->
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link text-white" aria-current="page">
+                            <i class="bi bi-house me-2"></i>
+                            Главная
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-speedometer2 me-2"></i>
+                            Категории
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-calendar3 me-2"></i>
+                            Заказы
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-person-circle me-2"></i>
+                            Контакты
+                        </a>
+                    </li>
+                </ul>
+
+
+                <!-- Нижняя часть -->
+                <div class="position-absolute bottom-0 start-0 w-100 p-3">
+                    <hr class="text-white opacity-25 mb-3">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-white"
+                           data-bs-toggle="dropdown">
+                            <img src="https://i.pinimg.com/736x/ce/68/f6/ce68f68b1792741beec8db23128671ff.jpg"
+                                 alt="User"
+                                 width="32" height="32" class="rounded-circle me-2">
+                            <strong>Пользователь</strong>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                            <li><a class="dropdown-item" href="#">Профиль</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Выход</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Основной контент -->
+<main class="col-md-9 col-lg-10 content-area ms-sm-auto px-4">
+    <div class="container py-5">
+        <div class="contact-header text-center">
+            <h1 class="mb-3">Контакты</h1>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-5 mb-4">
+                <div class="contact-form card-style">
+                    <h3 class="mb-4">Свяжитесь с нами</h3>
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="text" >
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Почта</label>
+                            <input type="email" class="form-control" id="email" >
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="message" rows="5"
+                                      placeholder="Ваше сообщение"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4 offset-lg-1">
+                <div class="contact-info-no-border"> <!-- Заменили класс здесь -->
+                    <div class="mb-4">
+                        <h2 class="h4 mb-4">Наши контакты</h2>
+                        <p class="text-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                            tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                            exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
